@@ -54,7 +54,7 @@ function App() {
 
   // State for Pintu Pant image animation
   const [isImageExpanded, setIsImageExpanded] = useState(false);
-  const [speechText, setSpeechText] = useState("I am Mr. Pintu Pant. Thanks for learning with me.");
+  const speechText = "I am Mr. Pintu Pant. Thanks for learning with me.";
 
   // Modal state
   const [showModal, setShowModal] = useState(false);
