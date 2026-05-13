@@ -1,6 +1,7 @@
 {
-  "short_name": "Word Learner",
-  "name": "Word Pronunciation Learner",
+  "short_name": "Pintu Pant",
+  "name": "Mr. Pintu Pant Learning App",
+  "description": "Fun and educational app for kids to learn words, math, alphabets, and numbers in multiple languages.",
   "icons": [
     {
       "src": "pintupant.png",
@@ -21,6 +22,6 @@
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#667eea",
-  "background_color": "#667eea",
+  "background_color": "#ffffff",
   "orientation": "portrait"
 }

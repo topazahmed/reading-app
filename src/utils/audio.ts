@@ -13,51 +13,52 @@ const getVoicePreference = (): 'mom' | 'dad' => {
   return (savedVoice === 'dad' || savedVoice === 'mom') ? savedVoice : 'mom';
 };
 
-// Helper function to select appropriate voice based on preference
-const selectVoice = (voices: SpeechSynthesisVoice[], preference: 'mom' | 'dad'): SpeechSynthesisVoice | undefined => {
+// Helper function to select appropriate voice based on preference and language
+const selectVoice = (voices: SpeechSynthesisVoice[], preference: 'mom' | 'dad', lang: string = 'en'): SpeechSynthesisVoice | undefined => {
+  const langPrefix = lang.split('-')[0].toLowerCase();
+  const langVoices = voices.filter(v => v.lang.toLowerCase().startsWith(langPrefix));
+  const targetVoices = langVoices.length > 0 ? langVoices : voices;
+
   if (preference === 'dad') {
     // Male voice selection
-    return voices.find(voice => 
-      voice.lang.includes('en') && (
-        voice.name.toLowerCase().includes('male') ||
-        voice.name.toLowerCase().includes('man') ||
-        voice.name.toLowerCase().includes('david') ||
-        voice.name.toLowerCase().includes('james') ||
-        voice.name.toLowerCase().includes('daniel') ||
-        voice.name.toLowerCase().includes('alex') ||
-        voice.name.toLowerCase().includes('tom')
-      )
-    ) || voices.find(voice => voice.lang.includes('en') && !voice.name.toLowerCase().includes('female'));
+    return targetVoices.find(voice =>
+      voice.name.toLowerCase().includes('male') ||
+      voice.name.toLowerCase().includes('man') ||
+      voice.name.toLowerCase().includes('david') ||
+      voice.name.toLowerCase().includes('james') ||
+      voice.name.toLowerCase().includes('daniel') ||
+      voice.name.toLowerCase().includes('alex') ||
+      voice.name.toLowerCase().includes('tom') ||
+      voice.name.toLowerCase().includes('mark')
+    ) || targetVoices.find(voice => !voice.name.toLowerCase().includes('female'));
   } else {
     // Female voice selection (mom)
-    return voices.find(voice => 
-      voice.lang.includes('en') && (
-        voice.name.toLowerCase().includes('child') ||
-        voice.name.toLowerCase().includes('kids') ||
-        voice.name.toLowerCase().includes('girl') ||
-        voice.name.toLowerCase().includes('junior') ||
-        voice.name.toLowerCase().includes('young')
-      )
-    ) || voices.find(voice => 
-      voice.lang.includes('en') && (
-        voice.name.toLowerCase().includes('female') ||
-        voice.name.toLowerCase().includes('woman') ||
-        voice.name.toLowerCase().includes('samantha') ||
-        voice.name.toLowerCase().includes('susan') ||
-        voice.name.toLowerCase().includes('karen') ||
-        voice.name.toLowerCase().includes('tessa') ||
-        voice.name.toLowerCase().includes('serena')
-      )
-    ) || voices.find(voice => voice.lang.includes('en'));
+    return targetVoices.find(voice =>
+      voice.name.toLowerCase().includes('child') ||
+      voice.name.toLowerCase().includes('kids') ||
+      voice.name.toLowerCase().includes('girl') ||
+      voice.name.toLowerCase().includes('junior') ||
+      voice.name.toLowerCase().includes('young')
+    ) || targetVoices.find(voice =>
+      voice.name.toLowerCase().includes('female') ||
+      voice.name.toLowerCase().includes('woman') ||
+      voice.name.toLowerCase().includes('samantha') ||
+      voice.name.toLowerCase().includes('susan') ||
+      voice.name.toLowerCase().includes('karen') ||
+      voice.name.toLowerCase().includes('tessa') ||
+      voice.name.toLowerCase().includes('serena') ||
+      voice.name.toLowerCase().includes('zira')
+    ) || targetVoices[0];
   }
 };
 
-export const speakWord = (word: string): void => {
+export const speakWord = (word: string, lang: string = 'en-US'): void => {
   if ('speechSynthesis' in window) {
     // Cancel any ongoing speech
     window.speechSynthesis.cancel();
     
     const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = lang;
     
     // Configure speech settings
     utterance.rate = 0.7; // Set to 0.7 speed for better comprehension
@@ -67,7 +68,7 @@ export const speakWord = (word: string): void => {
     // Get voice preference and select appropriate voice
     const voices = window.speechSynthesis.getVoices();
     const preference = getVoicePreference();
-    const selectedVoice = selectVoice(voices, preference);
+    const selectedVoice = selectVoice(voices, preference, lang);
     
     if (selectedVoice) {
       utterance.voice = selectedVoice;
@@ -76,17 +77,21 @@ export const speakWord = (word: string): void => {
     window.speechSynthesis.speak(utterance);
   } else {
     console.warn('Speech synthesis not supported in this browser');
-    alert('Speech synthesis is not supported in your browser');
   }
 };
 
-export const speakLetter = (letter: string): void => {
+export const speakLetter = (letter: string, lang: string = 'en-US'): void => {
   if ('speechSynthesis' in window) {
     // Cancel any ongoing speech
     window.speechSynthesis.cancel();
     
-    const phoneticSound = phoneticSounds[letter.toLowerCase()] || letter;
-    const utterance = new SpeechSynthesisUtterance(phoneticSound);
+    let textToSpeak = letter;
+    if (lang.startsWith('en')) {
+      textToSpeak = phoneticSounds[letter.toLowerCase()] || letter;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+    utterance.lang = lang;
     
     // Configure speech settings for letter sounds
     utterance.rate = 0.7; // Set to 0.7 speed for letter pronunciation
@@ -96,7 +101,7 @@ export const speakLetter = (letter: string): void => {
     // Get voice preference and select appropriate voice
     const voices = window.speechSynthesis.getVoices();
     const preference = getVoicePreference();
-    const selectedVoice = selectVoice(voices, preference);
+    const selectedVoice = selectVoice(voices, preference, lang);
     
     if (selectedVoice) {
       utterance.voice = selectedVoice;

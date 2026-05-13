@@ -25,13 +25,14 @@ import CountriesLearningModule from "./components/CountriesLearningModule";
 import BooksLearningModule from "./components/BooksPage";
 import TimesTableModule from "./components/TimesTableModule";
 import AlphabetModule from "./components/AlphabetModule";
+import NumbersModule from "./components/NumbersModule";
 
 function App() {
   // Mode state - Initialize from localStorage or default to 'words'
-  type ModeType = 'words' | 'math' | 'month' | 'days' | 'time' | 'cars' | 'road-signs' | 'countries' | 'books' | 'times-table' | 'alphabet';
+  type ModeType = 'words' | 'math' | 'month' | 'days' | 'time' | 'cars' | 'road-signs' | 'countries' | 'books' | 'times-table' | 'alphabet' | 'numbers';
   const [currentMode, setCurrentMode] = useState<ModeType>(() => {
     const savedMode = localStorage.getItem('learningMode');
-    if (savedMode && ['words', 'math', 'month', 'days', 'time', 'cars', 'road-signs', 'countries', 'books', 'times-table', 'alphabet'].includes(savedMode)) {
+    if (savedMode && ['words', 'math', 'month', 'days', 'time', 'cars', 'road-signs', 'countries', 'books', 'times-table', 'alphabet', 'numbers'].includes(savedMode)) {
       return savedMode as ModeType;
     }
     return 'words';
@@ -101,6 +102,7 @@ function App() {
         'books': 'books',
         'times-table': 'times-table',
         'alphabet': 'alphabet',
+        'numbers': 'numbers',
         '': 'words'
       };
       
@@ -142,6 +144,7 @@ function App() {
       'books': 'books',
       'times-table': 'times-table',
       'alphabet': 'alphabet',
+      'numbers': 'numbers',
       'words': ''
     };
     
@@ -379,6 +382,26 @@ function App() {
     }
   }, [theme]);
 
+  useEffect(() => {
+    const modeTitles: Record<string, string> = {
+      'words': 'Learn Words',
+      'math': 'Math Fun',
+      'month': 'Learn Months',
+      'days': 'Learn Days',
+      'time': 'Tell Time',
+      'cars': 'Cool Cars',
+      'road-signs': 'Road Signs',
+      'countries': 'World Countries',
+      'books': 'My Story Books',
+      'times-table': 'Times Tables',
+      'alphabet': 'ABC Alphabet',
+      'numbers': 'Numbers 0-20'
+    };
+
+    const subtitle = modeTitles[currentMode] || 'Learning App';
+    document.title = `Mr. Pintu Pant | ${subtitle}`;
+  }, [currentMode]);
+
   return (
     <div className="App">
       {showModal && (
@@ -597,6 +620,8 @@ function App() {
           <TimesTableModule />
         ) : currentMode === "alphabet" ? (
           <AlphabetModule />
+        ) : currentMode === "numbers" ? (
+          <NumbersModule />
         ) : (
           <TimeLearningModule />
         )}
@@ -872,6 +897,7 @@ function App() {
               { mode: 'books' as const, icon: '📚', label: 'My Books', color: '#c471f5' },
               { mode: 'times-table' as const, icon: '✖️', label: 'Times Table', color: '#ff6b9d' },
               { mode: 'alphabet' as const, icon: '🔤', label: 'Alphabet', color: '#6366f1' },
+              { mode: 'numbers' as const, icon: '🔢', label: 'Numbers (0-20)', color: '#4facfe' },
             ].map((module) => (
               <button
                 key={module.mode}
