@@ -57,7 +57,7 @@ export const wordsByLength: { [key: number]: string[] } = {
     'music', 'songs', 'piano', 'drums', 'flute', 'voice', 'sound', 'noise', 'quiet', 'peace',
     'loved', 'liked', 'happy', 'angry', 'sorry', 'proud', 'brave', 'smart', 'funny', 'sweet',
     'sharp', 'smooth', 'rough', 'clean', 'dirty', 'fresh', 'stale', 'young', 'adult', 'alive',
-    'books', 'story', 'novel', 'poems', 'words', 'title', 'quote', 'notes', 'pages', 'cover',
+    'story', 'novel', 'poems', 'words', 'title', 'quote', 'notes', 'pages', 'cover',
     'heart', 'brain', 'blood', 'bones', 'teeth', 'mouth', 'tongue', 'thumb', 'chest', 'belly',
     'animal', 'horse', 'sheep', 'goats', 'tiger', 'zebra', 'whale', 'shark', 'eagle', 'robin',
     'party', 'feast', 'gifts', 'candle', 'balloon', 'music', 'dance', 'stage', 'crowd', 'guest',
