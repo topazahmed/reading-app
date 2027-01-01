@@ -22,17 +22,16 @@ import TimeLearningModule from "./components/TimeLearningModule";
 import CarsLearningModule from "./components/CarsLearningModule";
 import RoadSignsLearningModule from "./components/RoadSignsLearningModule";
 import CountriesLearningModule from "./components/CountriesLearningModule";
-import BooksLearningModule from "./components/BooksPage";
 import TimesTableModule from "./components/TimesTableModule";
 import AlphabetModule from "./components/AlphabetModule";
 import NumbersModule from "./components/NumbersModule";
 
 function App() {
   // Mode state - Initialize from localStorage or default to 'words'
-  type ModeType = 'words' | 'math' | 'month' | 'days' | 'time' | 'cars' | 'road-signs' | 'countries' | 'books' | 'times-table' | 'alphabet' | 'numbers';
+  type ModeType = 'words' | 'math' | 'month' | 'days' | 'time' | 'cars' | 'road-signs' | 'countries' | 'times-table' | 'alphabet' | 'numbers';
   const [currentMode, setCurrentMode] = useState<ModeType>(() => {
     const savedMode = localStorage.getItem('learningMode');
-    if (savedMode && ['words', 'math', 'month', 'days', 'time', 'cars', 'road-signs', 'countries', 'books', 'times-table', 'alphabet', 'numbers'].includes(savedMode)) {
+    if (savedMode && ['words', 'math', 'month', 'days', 'time', 'cars', 'road-signs', 'countries', 'times-table', 'alphabet', 'numbers'].includes(savedMode)) {
       return savedMode as ModeType;
     }
     return 'words';
@@ -99,7 +98,6 @@ function App() {
         'cars': 'cars',
         'road-signs': 'road-signs',
         'countries': 'countries',
-        'books': 'books',
         'times-table': 'times-table',
         'alphabet': 'alphabet',
         'numbers': 'numbers',
@@ -141,7 +139,6 @@ function App() {
       'cars': 'cars',
       'road-signs': 'road-signs',
       'countries': 'countries',
-      'books': 'books',
       'times-table': 'times-table',
       'alphabet': 'alphabet',
       'numbers': 'numbers',
@@ -392,7 +389,6 @@ function App() {
       'cars': 'Cool Cars',
       'road-signs': 'Road Signs',
       'countries': 'World Countries',
-      'books': 'My Story Books',
       'times-table': 'Times Tables',
       'alphabet': 'ABC Alphabet',
       'numbers': 'Numbers 0-20'
@@ -541,7 +537,7 @@ function App() {
                 onClick={() => setIsModuleMenuOpen(true)}
               >
                 <span className="current-mode">
-                  {currentMode === 'road-signs' ? 'road signs' : currentMode === 'books' ? 'my books' : currentMode}
+                  {currentMode === 'road-signs' ? 'road signs' : currentMode}
                 </span>
                 <span className="dropdown-arrow">▼</span>
               </button>
@@ -614,8 +610,6 @@ function App() {
           <RoadSignsLearningModule />
         ) : currentMode === "countries" ? (
           <CountriesLearningModule />
-        ) : currentMode === "books" ? (
-          <BooksLearningModule />
         ) : currentMode === "times-table" ? (
           <TimesTableModule />
         ) : currentMode === "alphabet" ? (
@@ -894,7 +888,6 @@ function App() {
               { mode: 'cars' as const, icon: '🚗', label: 'Cars', color: '#30cfd0' },
               { mode: 'road-signs' as const, icon: '🚸', label: 'Road Signs', color: '#a8edea' },
               { mode: 'countries' as const, icon: '🌍', label: 'Countries', color: '#ffd89b' },
-              { mode: 'books' as const, icon: '📚', label: 'My Books', color: '#c471f5' },
               { mode: 'times-table' as const, icon: '✖️', label: 'Times Table', color: '#ff6b9d' },
               { mode: 'alphabet' as const, icon: '🔤', label: 'Alphabet', color: '#6366f1' },
               { mode: 'numbers' as const, icon: '🔢', label: 'Numbers (0-20)', color: '#4facfe' },
